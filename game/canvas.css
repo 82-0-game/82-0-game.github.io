@@ -1,0 +1,14 @@
+.nba82-root{position:absolute;inset:0;overflow:hidden;background:#050d19;color:#f7f9ff;font-family:Arial,Helvetica,sans-serif;isolation:isolate;touch-action:pan-y}
+.nba82-canvas{display:block;width:100%;height:100%}
+.nba82-controls{position:absolute;inset:0;pointer-events:none}
+.nba82-controls>button.nba82-hit{position:absolute;display:block;padding:0;margin:0;border:0;border-radius:8px;background:transparent;color:transparent;box-shadow:none;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nba82-controls>button.nba82-hit:disabled{cursor:default}
+.nba82-controls>button.nba82-hit:focus-visible{outline:2px solid #62c8ff;outline-offset:-2px;background:#65c9ff15}
+.nba82-controls>button.nba82-hit:active:not(:disabled){background:#ffffff0c}
+.nba82-native{position:absolute;z-index:2;box-sizing:border-box;margin:0!important;border:1px solid #45516c!important;border-radius:5px!important;background:#0c1628!important;color:#e9eef7!important;font:12px Arial,Helvetica,sans-serif!important;min-width:0;padding:4px 7px!important;outline-offset:1px}
+.nba82-native:focus{outline:2px solid #f58b16!important;border-color:#f58b16!important}
+.nba82-native[hidden]{display:none!important}
+.nba82-sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.game-stage.has-local-game{min-height:420px}
+.game-room:fullscreen .game-stage.has-local-game,.game-room.is-expanded .game-stage.has-local-game{min-height:0}
+.nba82-controls>button.nba82-hit[data-player]{touch-action:none}

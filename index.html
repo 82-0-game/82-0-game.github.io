@@ -156,6 +156,7 @@ main figure img[src^="/images/"]:not([src$="-portrait.png"]){object-fit:contain;
     .site-ad.site-ad--content { padding: 0; border: 0; background: transparent; }
     .site-ad.site-ad--content + * { margin-top: 18px; }
   </style>
+  <link rel="stylesheet" href="/game/canvas.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -274,6 +275,9 @@ main figure img[src^="/images/"]:not([src$="-portrait.png"]){object-fit:contain;
 (document,screen)</script><!--/LiveInternet--></span></footer>
     </main>
   </div>
+  <script src="/game/players.js"></script>
+  <script src="/game/engine.js"></script>
+  <script src="/game/canvas.js"></script>
   <script>
     (() => {
       'use strict';
@@ -312,75 +316,30 @@ main figure img[src^="/images/"]:not([src$="-portrait.png"]){object-fit:contain;
       });
 
 function makeClickPlayer(options) {
-  const {room, mount, poster, play, status, key, frameId, attributes} = options;
+  const {room, mount, poster, play, status} = options;
   const initialLabel = play.textContent;
-  let frame = null;
-  let source = null;
-  let opening = false;
   const reloadButtons = Array.from(room.querySelectorAll('[data-reload-control]'));
-  const setReload = enabled => reloadButtons.forEach(button => { button.disabled = !enabled; });
-  setReload(false);
-  async function start() {
-    if (opening || frame) return;
-    opening = true;
-    play.disabled = true;
-    play.textContent = 'Opening…';
-    mount.setAttribute('aria-busy', 'true');
-    status.textContent = 'Opening the game window…';
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 15000);
+  let game = null;
+  reloadButtons.forEach(button => { button.disabled = true; });
+  function start() {
+    if (game) return;
     try {
-      const response = await fetch('/player-data/frames.json', {
-        credentials: 'omit', cache: 'no-cache', signal: controller.signal
-      });
-      if (!response.ok) throw new Error('Player settings unavailable');
-      const settings = await response.json();
-      const address = new URL(settings[key]);
-      if (address.protocol !== 'https:') throw new Error('Invalid game address');
-      source = address.href;
-      const candidate = document.createElement('iframe');
-      candidate.setAttribute('id', frameId);
-      Object.entries(attributes).forEach(([name, value]) => candidate.setAttribute(name, value));
-      candidate.setAttribute('loading', 'eager');
-      candidate.setAttribute('tabindex', '0');
-      candidate.addEventListener('load', () => {
-        if (frame !== candidate) return;
-        mount.removeAttribute('aria-busy');
-        status.textContent = 'Game window opened. If its controls are missing, use Reload or the help guide.';
-      });
-      candidate.addEventListener('error', () => {
-        mount.removeAttribute('aria-busy');
-        status.textContent = 'The game window could not open. Use Reload or the help guide.';
-      });
-      candidate.setAttribute('src', source);
-      mount.appendChild(candidate);
-      frame = candidate;
+      if (!window.NBA82 || !window.NBA82.mount || !window.NBA82_DATA) throw new Error('Local game files unavailable');
+      mount.classList.add('has-local-game');
+      game = window.NBA82.mount({mount, status});
       poster.hidden = true;
-      setReload(true);
-      status.textContent = 'The game is opening. Wait for its controls before making a selection.';
-      candidate.focus();
+      reloadButtons.forEach(button => { button.disabled = false; });
+      game.focus();
     } catch (error) {
+      mount.classList.remove('has-local-game');
       poster.hidden = false;
-      mount.removeAttribute('aria-busy');
       play.textContent = initialLabel;
-      status.textContent = 'The game could not start. Check your connection, then press Play to try again.';
-      play.focus();
-    } finally {
-      window.clearTimeout(timeout);
-      opening = false;
-      play.disabled = false;
+      status.textContent = 'The local game could not start. Reload this page and check that the game folder was uploaded.';
     }
   }
-  function reload() {
-    if (!frame || opening || !source) return;
-    mount.setAttribute('aria-busy', 'true');
-    frame.setAttribute('src', source);
-    status.textContent = 'Reopening the game. A draft in progress may restart.';
-    frame.focus();
-  }
   play.addEventListener('click', start);
-  reloadButtons.forEach(button => button.addEventListener('click', reload));
-  return {get frame() {return frame;}};
+  reloadButtons.forEach(button => button.addEventListener('click', () => { if (game) { game.reset(); game.focus(); } }));
+  return {get frame() { return game; }};
 }
 
       const room = document.getElementById('play');
