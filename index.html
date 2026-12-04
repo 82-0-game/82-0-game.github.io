@@ -158,6 +158,25 @@ main figure img[src^="/images/"]:not([src$="-portrait.png"]){object-fit:contain;
     .site-ad.site-ad--content + * { margin-top: 18px; }
   </style>
   <link rel="stylesheet" href="/game/canvas.css?v=3">
+  <style>
+    .section-jumps { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 12px; }
+    .section-jumps strong { font-size: 15px; }
+    .section-jumps a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+    .mode-picker.with-poster { padding: 0; background: #100a1b; }
+    .mode-art, .mode-art img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .mode-art img { object-fit: contain; object-position: center 76%; opacity: .8; }
+    .mode-launch { position: relative; display: flex; flex-direction: column; justify-content: flex-start;
+      min-height: 100%; padding: clamp(14px, 2.5vw, 30px) 14px;
+      background: linear-gradient(180deg, #100a1b 0%, rgba(16,10,27,.91) 17%, transparent 53%); }
+    .mode-launch h2 { font-size: clamp(21px, 2.5vw, 30px); color: #fff; text-shadow: 0 1px 6px #100a1b; }
+    .mode-launch .mode-buttons { width: 100%; margin: 8px auto 0; }
+    .mode-launch .mode-best { margin-top: 8px; }
+    @media (max-width: 600px) {
+      .section-jumps { display: grid; grid-template-columns: max-content max-content; gap: 0 20px; }
+      .section-jumps strong { grid-column: 1 / -1; }
+      .mode-launch { background: linear-gradient(180deg, #100a1b 0%, rgba(16,10,27,.93) 25%, transparent 56%); }
+    }
+  </style>
 </head>
 <body id="top">
   <a class="skip-link" href="#play">Skip to the game</a>
@@ -215,6 +234,13 @@ main figure img[src^="/images/"]:not([src$="-portrait.png"]){object-fit:contain;
 
         <h1>82-0 Game <span>NBA Draft Challenge</span></h1>
         <p>Build a five-man roster from the NBA teams and eras you draw. Place your final pick to find out if your lineup can win all 82 games.</p>
+        <nav class="section-jumps" aria-labelledby="section-jumps-title">
+          <strong id="section-jumps-title">On this page</strong>
+          <a href="#about" data-google-vignette="false">About the game</a>
+          <a href="#how-to-play" data-google-vignette="false">How to play</a>
+          <a href="#tips" data-google-vignette="false">Draft tips</a>
+          <a href="#faq" data-google-vignette="false">FAQ</a>
+        </nav>
       </header>
 
       
@@ -223,7 +249,12 @@ main figure img[src^="/images/"]:not([src$="-portrait.png"]){object-fit:contain;
         <div class="room-head"><div class="room-title"><span class="icon" aria-hidden="true">🏀</span>82-0 · NBA draft challenge</div><div class="room-actions"><button type="button" id="reloadGame" data-reload-control disabled>↻ Reload</button><button type="button" id="fullscreenGame" aria-pressed="false">⛶ Fullscreen</button></div></div>
         <div class="game-stage" id="gameStage">
           
-          <div class="mode-picker" id="gamePoster">
+          <div class="mode-picker with-poster" id="gamePoster">
+            <picture class="mode-art" aria-hidden="true">
+              <source type="image/webp" srcset="/images/game/82-0-mode-selection.webp">
+              <img src="/images/game/82-0-mode-selection.png" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <div class="mode-launch">
             <h2>Choose your 82-0 draft mode</h2>
             <div class="mode-buttons">
               <button type="button" data-mode="classic" aria-controls="gameStage" disabled><strong>Play Classic</strong><span>Compare all five player stats</span></button>
@@ -231,6 +262,7 @@ main figure img[src^="/images/"]:not([src$="-portrait.png"]){object-fit:contain;
             </div>
             <p class="mode-best" id="modeBest" hidden></p>
             <noscript><p>Enable JavaScript to play. The <a href="/how-to-play/">draft walkthrough</a> explains the controls and rules.</p></noscript>
+            </div>
           </div>
         </div>
         <div class="frame-status" id="frameStatus" data-nosnippet role="status" aria-live="polite">Choose a mode to begin.</div>
