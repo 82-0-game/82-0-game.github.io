@@ -2,7 +2,7 @@
   'use strict';
   const API = window.NBA82;
   const C = {ink: '#f3f6fb', muted: '#9da9bc', blue: '#69bff2', orange: '#ff8912', purple: '#a938ef', line: '#344663'};
-  API.mount = function ({mount, status}) {
+  API.mount = function ({mount, status, mode}) {
     const engine = new API.Engine(window.NBA82_DATA);
     const root = document.createElement('div');
     root.className = 'nba82-root';
@@ -67,13 +67,13 @@
       b.onclick = event => { if (suppressClick) { event.preventDefault(); return; } if (!disabled) fn(); };
       return b;
     }
-    function button(id, label, x, y, w, h, fn, kind = 'orange', disabled = false) {
+    function button(id, label, x, y, w, h, fn, kind = 'orange', disabled = false, accessibleLabel = label) {
       const colors = kind === 'purple' ? ['#bf5aff', '#7413bd', '#d9a1ff'] : kind === 'dark' ? ['#25334b', '#0c1627', '#566c8c'] : ['#ffad33', '#f16a00', '#ffd984'];
       ctx.save(); ctx.globalAlpha = disabled ? .32 : 1;
       box(x, y, w, h, gradient(x, y, h, colors[0], colors[1]), colors[2], 7);
       box(x + 2, y + 2, w - 4, h - 4, '#00000000', '#ffffff20', 5);
       text(label, x + w / 2, y + h / 2, h < 32 ? 11 : 13, '#fff', 'center', true);
-      ctx.restore(); action(id, label, x, y, w, h, fn, disabled || busy);
+      ctx.restore(); action(id, accessibleLabel, x, y, w, h, fn, disabled || busy);
     }
     function native(el, x, y, w, h) { Object.assign(el.style, {left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px'}); el.hidden = false; }
     function background() {
@@ -114,7 +114,7 @@
         if (mode === 'classic') { ctx.strokeStyle = '#ff4c36'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x + cardW * .32, top + cardH * .39); ctx.lineTo(x + cardW * .69, top + cardH * .36); ctx.stroke(); }
         text(name, x + cardW / 2, top + cardH * .56, small ? 20 : 26, '#fff', 'center', true);
         text(small ? (i ? 'Know your players.' : 'See every statistic.') : desc, x + cardW / 2, top + cardH * .67, small ? 10 : 12, '#b8c1ce', 'center');
-        button('start-' + mode, 'PLAY', x + 13, top + cardH - 49, cardW - 26, 35, () => start(mode));
+        button('start-' + mode, 'PLAY', x + 13, top + cardH - 49, cardW - 26, 35, () => start(mode), 'orange', false, mode === 'classic' ? 'Play Classic' : 'Play HoopIQ');
         const record = best(mode);
         if (record) text('BEST ' + record + '–' + (82 - record), x + cardW / 2, top + cardH + 18, 10, C.muted, 'center');
       });
@@ -352,8 +352,23 @@
       if (event.target === search || event.target === sort) return;
       if (engine.state.screen === 'draft' && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'].includes(event.key) && listMax) { event.preventDefault(); scroll += (event.key.includes('Down') ? 1 : -1) * (event.key.includes('Page') ? 140 : 44); draw(); }
     });
-    const observer = new ResizeObserver(resize); observer.observe(root); resize();
-    announce('Choose Classic or Hoop IQ to start your draft.');
-    return {reset, focus() { root.querySelector('button:not(:disabled)')?.focus(); }, destroy() { observer.disconnect(); clearTimeout(spinTimer); root.remove(); }};
+    const observer = window.ResizeObserver ? new ResizeObserver(resize) : null;
+    function destroy() {
+      if (observer) observer.disconnect();
+      else window.removeEventListener('resize', resize);
+      clearTimeout(spinTimer);
+      root.remove();
+    }
+    try {
+      if (observer) observer.observe(root);
+      else window.addEventListener('resize', resize);
+      resize();
+      if (mode) start(mode);
+      else announce('Choose Classic or HoopIQ to start your draft.');
+    } catch (error) {
+      destroy();
+      throw error;
+    }
+    return {reset, focus() { root.querySelector('button:not(:disabled)')?.focus({preventScroll: true}); }, destroy};
   };
 })();
