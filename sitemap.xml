@@ -3,6 +3,9 @@
   <url>
     <loc>https://82-0-game.github.io/</loc>
     <image:image>
+      <image:loc>https://82-0-game.github.io/images/game/82-0-mode-selection.png</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://82-0-game.github.io/images/game/82-0-classic-draft.png</image:loc>
     </image:image>
     <image:image>
@@ -581,8 +584,5 @@
     <image:image>
       <image:loc>https://82-0-game.github.io/images/og/terms.png</image:loc>
     </image:image>
-  </url>
-  <url>
-    <loc>https://82-0-game.github.io/contact/</loc>
   </url>
 </urlset>

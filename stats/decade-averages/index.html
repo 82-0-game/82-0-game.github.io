@@ -150,36 +150,18 @@ main figure img[src^="/images/"]:not([src$="-portrait.png"]){object-fit:contain;
       </div>
     </aside>
 <main class="main average-workbench" id="main"><nav class="sample-trail" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/stats/">Statistics</a><span aria-hidden="true">›</span><span aria-current="page">Decade Averages</span></nav><header class="sample-mast">
-<div class="site-ad site-ad--header">
-  <!-- 82-0-game.github.io-1 -->
-  <ins class="adsbygoogle"
-       style="display: inline-block; min-width: 580px; max-width: 580px; width: 580px; height: 400px;"
-       data-ad-client="ca-pub-7305083056611385"
-       data-ad-slot="5843690244"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
+<div class="site-ad site-ad--header" id="site-ad-header-position" aria-hidden="true">
+  <span style="display: inline-block; min-width: 0; max-width: 100%; width: 580px; height: 400px; vertical-align: top;"></span>
 </div>
 <div class="sample-kicker">Stats · Averages workbench</div><h1>Card Averages: Context, Weight and Precision</h1><p>A remembered peak, a career average and a dealt entry can describe different samples. This 82-0 game workbench shows how context, sample size and display rounding change the reading.</p></header>
 <div class="sample-article" data-page-content><section class="sample-notebook" aria-labelledby="sample-notebook"><div class="sample-title"><span class="sample-symbol" aria-hidden="true">🧮</span><div><span>Invented scoring sample</span><h2 id="sample-notebook">How much does each block count?</h2></div></div><p>Block A averages twenty points; Block B averages thirty. Taking their midpoint gives twenty-five. Pooling all appearances can give a different answer, because a block with more appearances contributes more observations.</p><div class="sample-input"><label for="averageAppearances">Appearances in Block A: <strong id="averageRangeLabel">20</strong></label><input id="averageAppearances" type="range" min="1" max="100" value="20" step="1"></div><div class="sample-scroll" role="region" tabindex="0" aria-label="Scrollable invented samples for weighted averaging"><table><caption>Change Block A's size; Block B stays fixed</caption><thead><tr><th scope="col">Block</th><th scope="col">PPG</th><th scope="col">Appearances</th><th scope="col">Points</th></tr></thead><tbody><tr><th scope="row">A</th><td>20</td><td id="averageGamesA">20</td><td id="averagePointsA">400</td></tr><tr><th scope="row">B</th><td>30</td><td>80</td><td>2,400</td></tr></tbody></table></div><figure class="sample-weight"><div id="averageWeightChart" class="sample-strip" role="img" aria-label="Block A has 20 of 100 appearances; Block B has 80"><span id="averageWeightA" style="flex:20">A</span><span style="flex:80">B</span></div><figcaption>Segment widths represent appearances, not points or projected wins.</figcaption></figure><div class="sample-answer"><div><span>Unweighted mean</span><strong>25 PPG</strong><small>(20 + 30) ÷ 2</small></div><div><span>Pooled appearance average</span><output id="averageWeighted" aria-live="polite">28 PPG</output><small id="averageFormula">(400 + 2,400) ÷ (20 + 80)</small></div></div><p id="averageExplanation">Block B has more appearances, so the pooled average is above 25 and closer to its 30 PPG.</p></section>
-<div class="site-ad site-ad--content">
-  <!-- 82-0-game.github.io-2 -->
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-7305083056611385"
-       data-ad-slot="3942229879"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
+<div class="site-ad site-ad--content" id="site-ad-content-position" aria-hidden="true"></div>
 
 <aside class="sample-boundary"><h2>What this calculation establishes</h2><p>The exercise demonstrates ordinary averaging arithmetic. It does not identify the game's own recipe for franchise-era entries. Season weights, short-stint handling and the treatment of individual appearances have not been established as a complete published method.</p><p>At eighty appearances in each block, both methods return twenty-five. At one hundred for A and eighty for B, the pooled average falls below twenty-five. Changing the sample weight can move the answer without changing either block's scoring average.</p></aside>
 <section class="sample-precision" aria-labelledby="sample-precision"><h2 id="sample-precision"><span class="sample-symbol" aria-hidden="true">🔎</span>Why your handwritten sum can differ</h2><p>There is another averaging trap after the number reaches the screen. The game can sum supplied numeric contributions before formatting the team total, while player fields are formatted individually. If supplied values carry more precision than the printed fields, adding the printed fields can produce a different last decimal.</p><div class="sample-rounding"><div><span>Supplied practice inputs</span><strong>1.24 + 1.24 = 2.48</strong><p>Format the sum to one decimal: <b>2.5</b>.</p></div><div><span>Individually printed inputs</span><strong>1.2 + 1.2 = 2.4</strong><p>Add the already rounded fields: <b>2.4</b>.</p></div></div><p>The values here are invented to isolate the effect. This is not evidence that every real card has hidden hundredths. It explains a possible discrepancy when extra precision is supplied; it does not justify replacing the displayed total with a guess.</p></section>
 <section class="sample-context" aria-labelledby="sample-context"><figure><img src="/images/stats/82-0-franchise-era-stat-entry.png" alt="82-0 Classic entry identifying a player franchise and era beside the five supplied per-game statistics" width="960" height="640" loading="lazy" decoding="async"><figcaption>The franchise and era identify the sample you were offered.</figcaption></figure><div><h2 id="sample-context"><span class="sample-symbol" aria-hidden="true">🎴</span>Career, peak and offered entry</h2><dl><div><dt>Career average</dt><dd>Combines the appearances included in a career sample, potentially spanning franchises and periods.</dd></div><div><dt>Peak-season memory</dt><dd>Describes one selected season, often the unusually strong one you remember first.</dd></div><div><dt>Offered franchise-era entry</dt><dd>Refers to the context shown on this card. It need not match either number above.</dd></div></dl><p>An unexpected card average is a reason to inspect that identity. It is not enough, by itself, to call the entry wrong. The <a href="/strategy/era-respin/">era decision guide</a> explains what a context change preserves and replaces.</p></div></section>
-<section class="sample-notes" aria-labelledby="sample-notes"><h2 id="sample-notes">Keep two kinds of uncertainty apart</h2><p>The local board groups cards by player, franchise and decade. Its 2020s cards use the 2023–24 season. An asterisk marks cards with estimated early defensive stats. The bundled data draws on the <a href="https://github.com/peasant98/TheNBACSV/blob/master/nbaNew.csv">historical NBA dataset</a> and the <a href="https://github.com/ahussein0/NbaProjectML/blob/main/2023-2024%20NBA%20Player%20Stats%20-%20Regular.csv">2023–24 regular-season dataset</a>.</p><p>A display-rounding difference concerns precision. An older defensive estimate concerns the source of the supplied value. They can both limit interpretation, but they are not the same issue. The <a href="/stats/blocks/">historical data inspection</a> deals with provenance and missing fields.</p><p>For the 82-0 game, use the dealt contribution and keep the context in your notes. If a manual total differs slightly, check formatting before diagnosing a bad result. If you are comparing printed ties, describe them at printed precision; the <a href="/strategy/compare-player-cards/">card lab</a> shows how to make that claim carefully.</p></section>
-</div><div class="sample-replay"><p>Keep the name, franchise, period and displayed line together in your draft notes.</p><a href="/#play">Play on the homepage →</a></div><footer class="site-footer"><div><strong>82-0 Game</strong><p>Independent guides for basketball drafts.</p><a class="back-top" href="#top">↑ Back to top</a></div><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a></nav><span hidden aria-hidden="true"><!--LiveInternet counter--><a href="https://www.liveinternet.ru/click" target="_blank" rel="noopener"><img id="licntD879" width="0" height="0" style="border:0" title="LiveInternet" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAIBTAA7" alt=""></a><script>(function(d,s){d.getElementById("licntD879").src=
+<section class="sample-notes" aria-labelledby="sample-notes"><h2 id="sample-notes">Keep two kinds of uncertainty apart</h2><p>A display-rounding difference concerns precision. An older defensive estimate concerns the source of the supplied value. They can both limit interpretation, but they are not the same issue. The <a href="/stats/blocks/">historical data inspection</a> deals with provenance and missing fields.</p><p>For the 82-0 game, use the dealt contribution and keep the context in your notes. If a manual total differs slightly, check formatting before diagnosing a bad result. If you are comparing printed ties, describe them at printed precision; the <a href="/strategy/compare-player-cards/">card lab</a> shows how to make that claim carefully.</p></section>
+</div><div class="sample-replay"><p>Keep the name, franchise, period and displayed line together in your draft notes.</p><a href="/#play">Play on the homepage →</a></div><footer class="site-footer"><div><strong>82-0 Game</strong><p>Independent guides for basketball drafts.</p><a class="back-top" href="#top">↑ Back to top</a></div><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/faq/">FAQ</a></nav><span hidden aria-hidden="true"><!--LiveInternet counter--><a href="https://www.liveinternet.ru/click" target="_blank" rel="noopener"><img id="licntD879" width="0" height="0" style="border:0" title="LiveInternet" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAIBTAA7" alt=""></a><script>(function(d,s){d.getElementById("licntD879").src=
 "https://counter.yadro.ru/hit?t45.5;r"+escape(d.referrer)+
 ((typeof(s)=="undefined")?"":";s"+s.width+"*"+s.height+"*"+
 (s.colorDepth?s.colorDepth:s.pixelDepth))+";u"+escape(d.URL)+
@@ -250,4 +232,47 @@ function averagePractice(){
 averageInput.addEventListener('input',averagePractice);
 averagePractice();
 
-})();</script></body></html>
+})();</script>
+<!-- Ad unit markup follows all page content. -->
+<template id="site-ad-header-markup">
+<div class="site-ad site-ad--header">
+  <!-- 82-0-game.github.io-1 -->
+  <ins class="adsbygoogle"
+       style="display: inline-block; min-width: 580px; max-width: 580px; width: 580px; height: 400px;"
+       data-ad-client="ca-pub-7305083056611385"
+       data-ad-slot="5843690244"></ins>
+
+</div>
+</template>
+<template id="site-ad-content-markup">
+<div class="site-ad site-ad--content">
+  <!-- 82-0-game.github.io-2 -->
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-7305083056611385"
+       data-ad-slot="3942229879"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+
+</div>
+</template>
+<script>
+  // Keep ad markup after the page content, then mount it before AdSense starts.
+  (() => {
+    'use strict';
+    ['header', 'content'].forEach(position => {
+      const placeholder = document.getElementById('site-ad-' + position + '-position');
+      const markup = document.getElementById('site-ad-' + position + '-markup');
+      if (!placeholder || !markup) return;
+      placeholder.replaceWith(markup.content);
+      markup.remove();
+    });
+  })();
+</script>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</body></html>

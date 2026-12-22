@@ -148,36 +148,18 @@ main figure img[src^="/images/"]:not([src$="-portrait.png"]){object-fit:contain;
       </div>
     </aside>
 <main class="main classic-control-room" id="main"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Classic Mode</span></nav><header class="page-heading">
-<div class="site-ad site-ad--header">
-  <!-- 82-0-game.github.io-1 -->
-  <ins class="adsbygoogle"
-       style="display: inline-block; min-width: 580px; max-width: 580px; width: 580px; height: 400px;"
-       data-ad-client="ca-pub-7305083056611385"
-       data-ad-slot="5843690244"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
+<div class="site-ad site-ad--header" id="site-ad-header-position" aria-hidden="true">
+  <span style="display: inline-block; min-width: 0; max-width: 100%; width: 580px; height: 400px; vertical-align: top;"></span>
 </div>
 <div class="eyebrow">Modes · Classic</div><h1>Classic Mode: Read the 82-0 Game Cards</h1><p>Classic mode in the 82-0 game shows the card values before you pick. Learn what search, filters and sorting change, then try the practice table below.</p></header>
 <div class="page-content" data-page-content><section class="classic-command" aria-labelledby="classic-command"><h2 id="classic-command"><span class="icon" aria-hidden="true">🎛️</span>Three controls, three different jobs</h2><div class="classic-controls"><article><b>Search</b><p>Find a name within the drawn pool. A failed name search can mean the version is unavailable, but it can also mean another filter is hiding it.</p></article><article><b>Position filter</b><p>Use ALL, G, F or C to reduce the list. Filtering is a viewing choice; it does not move a player into an occupied roster position.</p></article><article><b>Sort</b><p>Order the visible candidates by a selected category. First in PPG means highest in that column, not highest in every column.</p></article></div><p>Start a fresh comparison with an unfiltered list. Apply one control, see what changed, then add another if necessary. Keeping the operations separate makes an empty list much easier to diagnose. If you need the order of the draft itself, return to <a href="/how-to-play/">the step-by-step controls</a>.</p></section>
-<div class="site-ad site-ad--content">
-  <!-- 82-0-game.github.io-2 -->
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-7305083056611385"
-       data-ad-slot="3942229879"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>
-       (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
+<div class="site-ad site-ad--content" id="site-ad-content-position" aria-hidden="true"></div>
 
 <section class="classic-lens" aria-labelledby="classic-lens"><div><h2 id="classic-lens"><span class="icon" aria-hidden="true">🔎</span>Inspect the leading row before picking it</h2><p>PPG is a quick way to find scoring. Before taking its leader, scan that card’s other four columns and compatible positions. A scorer who cannot enter the roster is not a candidate for this pick; a scorer who can fit may still give up passing or rebounding to another option.</p><p>Switch from PPG to RPG or APG and follow the names that move up. The values stay the same; only the order changes. If the same card remains attractive after you read the alternative, you have learned more than its rank in one column.</p><p>Make a short list of usable candidates, then read each stat column across that list. You can eliminate an incompatible option immediately, regardless of how attractive its visible numbers look.</p></div><figure><img src="/images/modes/82-0-classic-filter-controls.png" alt="Classic player list in 82-0 with name search, ALL G F C filters and visible card statistics" width="960" height="640" loading="lazy" decoding="async"><figcaption>Search, filter and sort sit around the same candidate pool. Their purpose is inspection; a placement still needs an offered open position.</figcaption></figure></section>
 <section class="classic-practice" aria-labelledby="classic-practice"><h2 id="classic-practice"><span class="icon" aria-hidden="true">🧪</span>See what sorting does</h2><p>The table below uses fictional cards to make the sort easy to follow. Choose a column: the rows and bars reorder together while the five values on each card stay fixed. Try finding the passing leader before checking the explanation underneath.</p><div class="classic-toolbar"><label for="classicSort">Order practice cards by</label><select id="classicSort"><option value="PPG">PPG: highest first</option><option value="RPG">RPG: highest first</option><option value="APG">APG: highest first</option><option value="SPG">SPG: highest first</option><option value="BPG">BPG: highest first</option></select><output id="classicSortNote" aria-live="polite">Card D leads PPG at 25.</output></div><div class="classic-demo-table" tabindex="0" role="region" aria-label="Scrollable illustrative card sorting table"><table><caption>Illustrative values per game; offered positions are also fictional</caption><thead><tr><th scope="col">Practice card</th><th scope="col">Positions</th><th scope="col">PPG</th><th scope="col">RPG</th><th scope="col">APG</th><th scope="col">SPG</th><th scope="col">BPG</th></tr></thead><tbody id="classicRows"><tr><th scope="row">Card D</th><td>SG</td><td>25</td><td>3</td><td>2</td><td>0.9</td><td>0.2</td></tr><tr><th scope="row">Card A</th><td>SG / SF</td><td>22</td><td>6</td><td>5</td><td>1.1</td><td>0.4</td></tr><tr><th scope="row">Card C</th><td>PG / SG</td><td>19</td><td>4</td><td>8</td><td>1.8</td><td>0.3</td></tr><tr><th scope="row">Card B</th><td>PF / C</td><td>17</td><td>9</td><td>3</td><td>1.4</td><td>1.2</td></tr></tbody></table></div><div class="classic-bars" id="classicBars" aria-label="Practice card values in the selected category"><div><span>Card D</span><i style="width:100%"></i><b>25</b></div><div><span>Card A</span><i style="width:88%"></i><b>22</b></div><div><span>Card C</span><i style="width:76%"></i><b>19</b></div><div><span>Card B</span><i style="width:68%"></i><b>17</b></div></div><p class="diagram-caption">Bar lengths compare only the selected column, scaled to its largest value. They are not player ratings, a combined score or projected wins.</p><div class="classic-answer"><h3>What the example reveals</h3><p>Card D leads scoring, Card B leads rebounding, and Card C leads assists. If your only open space is PG, the fictional position list makes Card C the usable option from this set. Sorting cannot remove that constraint.</p></div></section>
 <section class="classic-clean" aria-labelledby="classic-clean"><h2 id="classic-clean"><span class="icon" aria-hidden="true">🧹</span>Check the whole pool before a respin</h2><p>Suppose you inspect the guards in the current draw, then decide to look for a center. If G is still selected or a name term is narrowing the list, that view cannot answer your new question. Clear the name field, choose ALL and inspect the center options. This is a change of view within one draw; the next draw resets the controls.</p><p>Cards returning after that reset show why it matters: you had not yet seen the full offer. Now check which cards fit the board. If the current arrangement still leaves no useful option, consider a legal jersey move before comparing <a href="/strategy/team-respin/">a team respin</a> with <a href="/strategy/era-respin/">an era respin</a>.</p><figure class="classic-sort-shot"><img src="/images/modes/82-0-classic-stat-sort.png" alt="82-0 Classic sort control opened beside the candidate statistics and current roster" width="960" height="640" loading="lazy" decoding="async"><figcaption>Check the selected sort category as well as the name term. An orderly list can still be showing only a small part of the pool.</figcaption></figure></section>
 <section class="classic-commit" aria-labelledby="classic-commit"><h2 id="classic-commit"><span class="icon" aria-hidden="true">📌</span>Check these four details before the pick</h2><ol><li>Name the card you favor and the role it can still occupy.</li><li>Identify the column that brought it to your attention.</li><li>Read at least one competing card's other columns.</li><li>State the main sacrifice you accept by choosing this option.</li></ol><p>That last sentence is useful even when the decision seems obvious. “More scoring, less passing” describes the exchange. “Best player” skips the evidence. For errors that come from the interface rather than the roll, check <a href="/strategy/common-mistakes/">the draft-mistake repairs</a>.</p><p>When a card surprises you in Classic, remember the franchise, era and the column you had underestimated. That gives you a specific cue for a later <a href="/hoop-iq/">HoopIQ attempt</a>, rather than another name on a general list of NBA greats.</p></section>
-</div><div class="article-end"><p>Take one control habit into Classic: inspect the view, identify usable candidates and explain the column that drew your attention.</p><a href="/#play">Play on the homepage →</a></div><footer class="site-footer"><div><strong>82-0 Game</strong><p>Independent guides for basketball drafts.</p><a class="back-top" href="#top">↑ Back to top</a></div><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a></nav><span hidden aria-hidden="true"><!--LiveInternet counter--><a href="https://www.liveinternet.ru/click" target="_blank" rel="noopener"><img id="licntD879" width="0" height="0" style="border:0" title="LiveInternet" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAIBTAA7" alt=""></a><script>(function(d,s){d.getElementById("licntD879").src=
+</div><div class="article-end"><p>Take one control habit into Classic: inspect the view, identify usable candidates and explain the column that drew your attention.</p><a href="/#play">Play on the homepage →</a></div><footer class="site-footer"><div><strong>82-0 Game</strong><p>Independent guides for basketball drafts.</p><a class="back-top" href="#top">↑ Back to top</a></div><nav class="footer-links" aria-label="Footer"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/faq/">FAQ</a></nav><span hidden aria-hidden="true"><!--LiveInternet counter--><a href="https://www.liveinternet.ru/click" target="_blank" rel="noopener"><img id="licntD879" width="0" height="0" style="border:0" title="LiveInternet" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAIBTAA7" alt=""></a><script>(function(d,s){d.getElementById("licntD879").src=
 "https://counter.yadro.ru/hit?t45.5;r"+escape(d.referrer)+
 ((typeof(s)=="undefined")?"":";s"+s.width+"*"+s.height+"*"+
 (s.colorDepth?s.colorDepth:s.pixelDepth))+";u"+escape(d.URL)+
@@ -248,4 +230,47 @@ function renderClassic(){
 }
 classicSort.addEventListener('change',renderClassic);renderClassic();
 
-})();</script></body></html>
+})();</script>
+<!-- Ad unit markup follows all page content. -->
+<template id="site-ad-header-markup">
+<div class="site-ad site-ad--header">
+  <!-- 82-0-game.github.io-1 -->
+  <ins class="adsbygoogle"
+       style="display: inline-block; min-width: 580px; max-width: 580px; width: 580px; height: 400px;"
+       data-ad-client="ca-pub-7305083056611385"
+       data-ad-slot="5843690244"></ins>
+
+</div>
+</template>
+<template id="site-ad-content-markup">
+<div class="site-ad site-ad--content">
+  <!-- 82-0-game.github.io-2 -->
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-7305083056611385"
+       data-ad-slot="3942229879"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+
+</div>
+</template>
+<script>
+  // Keep ad markup after the page content, then mount it before AdSense starts.
+  (() => {
+    'use strict';
+    ['header', 'content'].forEach(position => {
+      const placeholder = document.getElementById('site-ad-' + position + '-position');
+      const markup = document.getElementById('site-ad-' + position + '-markup');
+      if (!placeholder || !markup) return;
+      placeholder.replaceWith(markup.content);
+      markup.remove();
+    });
+  })();
+</script>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</body></html>
